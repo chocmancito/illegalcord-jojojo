@@ -65,12 +65,19 @@ export default definePlugin({
             find: "_doIdentify(){",
             replacement: [
                 {
+                    // Legacy anchor. Kept optional (noWarn) so an update that removes it
+                    // doesn't spam the console with "had no effect".
                     match: /window._ws=null,null!=\i/,
-                    replace: "false"
+                    replace: "false",
+                    noWarn: true
                 },
                 {
-                    match: /(?<="GatewaySocket"\)\}\),properties:)(\i)/,
-                    replace: "{...$1,...$self.getPlatform(true)}"
+                    // Current Discord destructures the identify info as
+                    //   let { token, properties = {}, presence } = info;
+                    // and then reuses `properties` in the IDENTIFY payload.
+                    // Merge our spoofed os/browser/device into that object.
+                    match: /let\{token:(\i),properties:(\i)=\{\},presence:(\i)\}=(\i)/,
+                    replace: "let{token:$1,properties:$2={},presence:$3}=$4;Object.assign($2,$self.getPlatform(true))"
                 },
             ]
         }
@@ -78,22 +85,22 @@ export default definePlugin({
     getPlatform(bypass, userId?: any) {
         const platform = settings.store.platform ?? "desktop";
 
-        if (bypass || userId === UserStore.getCurrentUser().id) {
+        if (bypass || userId === UserStore.getCurrentUser()?.id) {
             switch (platform) {
                 case "desktop":
-                    return { browser: "Discord Client" };
+                    return { os: "Windows", browser: "Discord Client", device: "" };
                 case "web":
-                    return { browser: "Discord Web" };
+                    return { os: "Windows", browser: "Discord Web", device: "" };
                 case "ios":
-                    return { browser: "Discord iOS" };
+                    return { os: "iOS", browser: "Discord iOS", device: "Discord iOS" };
                 case "android":
-                    return { browser: "Discord Android" };
+                    return { os: "Android", browser: "Discord Android", device: "Discord Android" };
                 case "xbox":
-                    return { browser: "Discord Embedded" };
+                    return { os: "Xbox", browser: "Discord Embedded", device: "Xbox" };
                 case "playstation":
-                    return { browser: "Discord Embedded" };
+                    return { os: "Playstation", browser: "Discord Embedded", device: "PlayStation" };
                 case "vr":
-                    return { os: "android", browser: "Discord VR", device: "Discord VR" };
+                    return { os: "Android", browser: "Discord VR", device: "Meta Quest" };
                 default:
                     return null;
             }

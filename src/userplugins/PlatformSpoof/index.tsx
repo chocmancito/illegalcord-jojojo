@@ -26,7 +26,6 @@ const settings = definePluginSettings({
             { label: "Meta Quest / VR → VR: Online",       value: "meta"    },
             { label: "Console",                            value: "console" },
         ],
-        onChange: () => forceIdentify(),
     },
 });
 
@@ -107,10 +106,12 @@ export default definePlugin({
         const socket = getSocket();
         if (!socket) return void console.error("[PlatformSpoof] socket not found");
 
+        // Only install the send() interceptor. We deliberately do NOT force a
+        // reconnect here: nulling sessionId and closing the socket makes Discord
+        // rebuild its entire guild/store state from a fresh READY. On accounts
+        // with many servers that spikes memory and can freeze/kill the renderer.
+        // The spoof is applied on the next natural IDENTIFY (reconnect/restart).
         patchSocket(socket);
-
-        const GCS = findByProps("getSocket", "isConnected");
-        if (GCS?.isConnected()) forceIdentify();
 
         (window as any).__ps = {
             status:    () => { const s = getSocket(); console.log("patched:", !!s?.__psPatched, "| platform:", settings.store.platform, "| session:", s?.sessionId, "| state:", s?.connectionState); },

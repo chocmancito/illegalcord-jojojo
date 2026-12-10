@@ -19,7 +19,7 @@ Available for **Vencord/Equicord** and **BetterDiscord**.
 | Meta Quest / VR | VR: Online |
 | Console | Console: Online |
 
-Changing the platform reconnects automatically — no restart needed.
+Changing the platform takes effect on the next gateway reconnect/restart. It does **not** force a reconnect automatically, because forcing a full IDENTIFY mid-session rebuilds all of Discord's guild state and can freeze/crash the client on accounts with many servers. If you really want to apply it immediately, run `__ps.reconnect()` in the console (not recommended on large accounts).
 
 ## Installation
 
@@ -39,7 +39,9 @@ Then enable it from the Plugins tab in Discord settings.
 
 Discord sends an IDENTIFY payload (op 2) to the gateway on every connection containing `os`, `browser`, and `device` fields. These determine the platform shown to others.
 
-The plugin patches `socket.send()` to intercept every IDENTIFY before it's packed and sent, swapping those fields with the spoofed values. It also nulls `sessionId` before reconnecting to force a full IDENTIFY instead of a RESUME (RESUME doesn't re-send properties).
+The plugin patches `socket.send()` to intercept every IDENTIFY before it's packed and sent, swapping those fields with the spoofed values.
+
+> **Why it no longer reconnects by itself:** nulling `sessionId` and closing the socket forces a full IDENTIFY instead of a RESUME. RESUME doesn't re-send properties, so a reconnect is the only way to re-apply them mid-session — but a full re-IDENTIFY makes Discord rebuild every guild from scratch while the UI is live. On accounts with a lot of servers that memory spike can hang or crash the renderer. Use `__ps.reconnect()` manually only if you accept that risk, or use the built-in `PlatformSpoofer` Plugin which applies the spoof at startup.
 
 ## Console helpers
 

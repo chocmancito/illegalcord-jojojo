@@ -1,0 +1,18 @@
+@use '../classes' as *;
+@use '../mixins' as *;
+
+/*
+ *
+ *  AUTHORIZE APP MODAL
+ *
+ */
+
+#{ $oauth2ModalWrapper } {
+    #{ $authorizeContent } {
+        @include card-format;
+    }
+    
+    #{ $authorizeFooter } {
+        background-color: transparent;
+    }
+}

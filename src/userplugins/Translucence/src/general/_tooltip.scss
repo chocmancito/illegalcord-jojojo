@@ -1,0 +1,65 @@
+@use '../classes' as *;
+@use '../mixins' as *;
+
+/*
+ *
+ *  TOOLTIP
+ *
+ */
+
+#{ $tooltipV2 } {
+    background-color: var(--tooltip-color) !important;
+    border-radius: var(--tooltip-radius);
+    backdrop-filter: blur(var(--popout-blur));
+    z-index: 1004;
+
+    #{ $tooltipPointer } {
+        border-top-color: var(--tooltip-color) !important;
+    }
+
+    #{ $tooltipContent },
+    #{ $tooltipGuildNameText },
+    #{ $tooltipClickCTA } {
+		color: var(--tooltip-text-color);
+        text-shadow: none;
+    }
+
+    #{ $anchor } {
+        color: var(--tooltip-text-color);
+        text-decoration: underline;
+    }
+
+    #{ $tooltipText },
+    #{ $tooltipActivityIcon },
+    #{ $textSmMedium },
+    #{ $textMdSemibold } {
+        color: var(--tooltip-text-color) !important;
+        text-shadow: none;
+    }
+
+    #{ $tooltipMuteText } {
+        color: var(--accent-text-color) !important;
+    }
+}
+
+#{ $tooltipV2CaretIcon } {
+    display: none;
+}
+
+#{ $tooltipListItemContent } {
+    color: var(--tooltip-text-color);
+    text-shadow: none;
+}
+
+/* TOOLTIP -> UPSELLS */
+
+#{ $reactionTooltip },
+#{ $upsellTooltipWrapper } {
+    //@include add-translucence(before, true);
+
+    &#{ $upsellTooltipCaretTopCenter } {
+        &:after {
+            border-bottom-color: var(--popout-color);
+        }
+    }
+}

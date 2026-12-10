@@ -1,0 +1,40 @@
+@use '../../classes' as *;
+@use '../../mixins' as *;
+
+/*
+ *
+ *  USER SETTINGS CONNECTIONS
+ *
+ */
+
+#{ $connectionCard } {
+    @include liquidGlassCard;
+    padding: 0;
+
+    #{ $connectionCardHeader } {
+        @include card-format--header;
+        padding: var(--space-16);
+    }
+
+    #{ $helpMessage } {
+        width: auto;
+        margin-block-end: var(--space-16);
+        margin-inline: var(--space-16);
+    }
+}
+
+#{ $connectionCardOptions },
+#{ $connectionCardMetadataContainer },
+#{ $connectionCardUpsellContainer } {
+    margin-inline: var(--space-16);
+}
+
+#{ $connectionCardOptions } {
+    &:last-child {
+        margin-block-end: var(--space-16);
+    }
+}
+
+#{ $connectionCardMetadataContainer } {
+    @include liquidGlassCard;
+}

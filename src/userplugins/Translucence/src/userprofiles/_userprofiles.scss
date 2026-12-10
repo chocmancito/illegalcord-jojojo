@@ -1,0 +1,13 @@
+@use '../classes' as *;
+
+/*
+ *
+ *  USERPROFILES
+ *
+ */
+
+#{ $avatarWrapper } {
+    #{ $avatarStatusRect } {
+        filter: saturate(var(--saturation-factor));
+    }
+}

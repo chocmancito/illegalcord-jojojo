@@ -1,0 +1,45 @@
+@use '../classes' as *;
+@use '../mixins' as *;
+
+/*
+ *
+ *  SETTINGS SIDEBAR
+ *
+ */
+
+#{ $standardSidebarView } {
+    @include liquidGlass;
+    margin-block-start: var(--custom-app-top-bar-height);
+}
+
+#{ $settingsSidebarScroller } {
+    background-color: transparent;
+}
+
+#{ $platformWin } {
+    #{ $settingsContentScroller } {
+        margin-block-start: 0;
+    }
+}
+
+#{ $settingsSide } {
+    #{ $item } {
+        border-radius: var(--list-item-radius);
+    }
+}
+
+#{ $itemPremiumSelectedBackground } {
+    display: none;
+}
+
+/* SETTINGS SIDEBAR V2 */
+
+#{ $settingsV2Sidebar } {
+    background-color: transparent;
+}
+
+#{ $settingsV2SidebarFixedContent } {
+    &:after {
+        display: none;
+    }
+}

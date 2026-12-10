@@ -1,0 +1,34 @@
+@use '../classes' as *;
+
+/*
+ *
+ *  SERVER FOLDERS
+ *
+ */
+
+#{ $guildFolder } {
+	background-color: transparent;
+
+	&#{ $guildFolderHover } {
+		background-color: var(--server-folder-color);
+	}
+}
+
+#{ $guildFolderGroupBackground },
+#{ $guildFolderPreviewWrapper } {
+    box-shadow: var(--liquid-glass-shadow);
+}
+
+#{ $guildsUndreadMentionsIndicatorTop } {
+    + #{ $guildsItemsContainer } {
+        #{ $guildFolder } {
+            background-color: var(--server-folder-color);
+        }
+    }
+}
+
+#{ $guildFolderPreviewWrapper } {
+	&[style*="background-color: rgba(88, 101, 242, 0.4)"] {
+		background-color: hsla(var(--accent-hsl),0.4) !important;
+	}
+}

@@ -1,0 +1,60 @@
+@use '../../classes' as *;
+@use '../../mixins' as *;
+
+/*
+ *
+ *  BETTERDISCORD ADDONS
+ *
+ */
+
+
+#{ $bdModalRoot } {
+    @include liquidGlass;
+
+    #{ $bdModalFooter } {
+        background-color: transparent;
+        box-shadow: none;
+        gap: 8px;
+    }
+}
+
+#{ $bdAddonSearchBar } {
+    @include input-format(auto);
+
+    #{ $bdAddonSearchInput } {
+        color: var(--input-text-color);
+
+        &::-webkit-input-placeholder {
+            color: var(--input-placeholder-color);
+        }
+    }
+}
+
+#{ $bdStoreCard } {
+    @include liquidGlassCard;
+}
+
+#{ $bdAddonList } {
+    #{ $bdAddonCard } {
+        @include liquidGlassCard;
+    }
+
+    #{ $bdAddonCardHeader } {
+        @include card-format--header;
+    }
+
+    #{ $bdAddonCardControls } {
+        background-color: var(--card-color);
+        border-radius: var(--button-radius);
+        overflow: hidden;
+
+        #{ $bdButtonFilled } {
+            --button-background: transparent;
+        }
+    }
+}
+
+#{ $bdAddonStoreCard } {
+    background-color: var(--card-color) !important;
+	border-radius: var(--card-radius);
+}

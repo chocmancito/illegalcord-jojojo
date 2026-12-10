@@ -1,0 +1,16 @@
+@use '../classes' as *;
+@use '../mixins' as *;
+
+/*
+ *
+ *  LIBRARY
+ *
+ */
+
+#{ $libraryContainer } {
+    background-color: var(--main-content-color);
+
+    #{ $librarySearchBar } {
+        @include input-format(auto);
+    }
+}

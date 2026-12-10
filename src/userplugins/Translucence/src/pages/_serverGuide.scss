@@ -1,0 +1,20 @@
+@use '../classes' as *;
+@use '../mixins' as *;
+
+/*
+ *
+ *	SERVER GUIDE
+ *
+ */
+
+#{ $serverGuideRow } {
+    @include liquidGlassCard($hover: true);
+}
+
+#{ $guildChatPopoutOuterContainer } {
+    box-shadow: none;
+}
+
+#{ $guildChatPopoutContainer } {
+    @include liquidGlass;
+}

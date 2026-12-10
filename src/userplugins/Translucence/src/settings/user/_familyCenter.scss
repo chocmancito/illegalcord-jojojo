@@ -1,0 +1,40 @@
+@use '../../classes' as *;
+@use '../../mixins' as *;
+
+/*
+ *
+ *  USER SETTINGS FAMILY CENTER
+ *
+ */
+
+#{ $familyCenterGetStartedContainer } {
+    @include liquidGlassCard;
+}
+
+#{ $familyCenterFeatureCard } {
+    @include liquidGlassCard;
+}
+
+#{ $familyCenterSeeContainer } {
+    @include liquidGlassCard;
+
+    #{ $familyCenterSeeRow } {
+        @extend #{ $familyCenterSeeContainer };
+    }
+
+    #{ $familyCenterSeeRowIconContainer } {
+        background-color: var(--background-modifier-hover);
+    }
+}
+
+#{ $familyCenterBox } {
+    @include liquidGlassCard;
+
+    #{ $familyCenterBoxStepNumber } {
+        background-color: var(--background-modifier-hover);
+    }
+}
+
+#{ $familyCenterEnableCard } {
+    @include liquidGlassCard;
+}

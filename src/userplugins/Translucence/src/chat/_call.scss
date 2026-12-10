@@ -1,0 +1,70 @@
+@use '../classes' as *;
+@use '../mixins' as *;
+
+/*
+ *
+ *	VOICE & VIDEO CALL
+ *
+ */
+
+#{ $voiceCallActionsWrapper } {
+    #{ $voiceCallActionsButtonSection }:first-child {
+        > #{ $voiceCallAttachedCaretButtonContainer } {
+            > div:first-child {
+                #{ $callButtonColorable } {
+                    --button-radius: calc(var(--popout-radius) / 1.2) 4px 4px calc(var(--popout-radius) / 1.2);
+                }
+            }
+        }
+    }
+}
+
+#{ $voiceCallActionsButtonSection } {
+    @include liquidGlassCard;
+
+    padding: 5px;
+
+    #{ $button } {
+        position: relative;
+    }
+
+    #{ $callButtonColorable } {
+        --button-background: var(--background-modifier-active);
+        --button-radius: calc(var(--popout-radius) / 1.2);
+
+        height: 42px;
+        padding-block: 0;
+        padding-inline: 10px;
+
+        svg {
+            filter: none;
+        }
+    }
+
+    #{ $voiceCallActionsContextMenuNub } {
+        position: relative;
+        padding-block: 0;
+        padding-inline: 2px;
+        border-radius: 4px calc(var(--popout-radius) / 1.2) calc(var(--popout-radius) / 1.2) 4px;
+    }
+}
+
+#{ $callButtonColorable } {
+    &#{ $voiceCallDisconnect } {
+        --button-background: hsl(var(--alert-hsl));
+        --button-radius: var(--popout-radius);
+        --button-text-color: var(--alert-text-color);
+
+        height: 52px;
+        padding-block: 0;
+        padding-inline: 10px;
+
+        &:after {
+            border-radius: inherit;
+        }
+    }
+
+    svg {
+        filter: none;
+    }
+}

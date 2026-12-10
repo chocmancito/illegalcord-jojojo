@@ -1,0 +1,63 @@
+@use '../classes' as *;
+@use '../mixins' as *;
+
+/*
+ *
+ *  APP ELEMENTS
+ *
+ */
+
+body,
+#{ $shakeable },
+#{ $bg } {
+	background-color: transparent;
+}
+
+#{ $appMount } {
+	background: var(--app-bg) !important;
+	background-repeat: no-repeat !important;
+	background-position: center !important;
+	background-size: cover !important;
+
+    * {
+    	text-shadow: 0px 1px 2px hsl(0,0%,0%,0.3);
+    }
+
+    svg {
+    	filter: drop-shadow(0px 1px 2px hsl(0,0%,0%,0.3));
+    }
+}
+
+::selection {
+	background: hsla(var(--accent-hsl),0.65);
+	color: var(--accent-text-color);
+	text-shadow: none;
+}
+
+#{ $layers } {
+	margin-block: 0 var(--app-margin);
+	margin-inline: var(--app-margin);
+	overflow: hidden;
+    z-index: 1;
+	backdrop-filter: none;
+}
+
+#{ $titlebarMac } + #{ $app } #{ $layers } {
+	margin: var(--app-margin);
+}
+
+#{ $loadingScreen } {
+	background: var(--app-bg);
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: cover;
+
+	#{ $loadingScreenContent } {
+		@include liquidGlass;
+		padding: 16px;
+	}
+}
+
+#{ $contentMain } {
+	@include liquidGlass($background: transparent, $radius: var(--app-radius), $blur: var(--app-blur), $shadow: false);
+}

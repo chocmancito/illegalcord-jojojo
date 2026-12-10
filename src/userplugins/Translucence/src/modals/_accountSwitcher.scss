@@ -1,0 +1,19 @@
+@use '../classes' as *;
+@use '../mixins' as *;
+
+/*
+ *
+ *  ACCOUNT SWITCHER
+ *
+ */
+
+#{ $accountSwitcherList } {
+    @include liquidGlassCard;
+}
+
+/* ACCOUNT SWITCHER -> ADD ACCOUNT */
+
+#{ $authBox },
+#{ $authBoxNavRow } {
+    background-color: transparent !important;
+}

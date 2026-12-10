@@ -1,0 +1,62 @@
+@use '../classes' as *;
+@use '../mixins' as *;
+
+/*
+ *
+ *  CARDS
+ *
+ */
+
+#{ $settingsCard },
+#{ $settingsCardPrimary },
+#{ $settingsCardBackgroundAccent } {
+	@include liquidGlassCard($important: true);
+}
+
+#{ $settingsCardPrimary } {
+	border-style: solid !important;
+	border-width: 1px !important;
+	border-color: transparent !important;
+
+	#{ $applicationPermissionsCardHeader } {
+		background-color: unset;
+		border-block-end: 1px solid var(--card-color);
+	}
+
+	#{ $applicationPermissionsButtonGroup } {
+		background-color: var(--card-color);
+		border-radius: var(--button-radius);
+		border: none;
+		overflow: hidden;
+	}
+}
+#{ $settingsLongCardButton } {
+	background-color: var(--card-color) !important;
+
+	&:hover {
+		background-color: var(--card-color-hover) !important;
+	}
+}
+
+#{ $settingsCardWrapper } {
+	@include liquidGlassCard;
+}
+
+#{ $settingsCardWrapperInner } {
+	&:hover {
+		background-color: transparent;
+	}
+}
+
+#{ $communityUpsellContainer } {
+	@include liquidGlassCard;
+
+	#{ $communityUpsellFooter } {
+		background-color: transparent;
+	}
+}
+
+#{ $dropsHelpText },
+#{ $promotionCard } {
+	@include liquidGlassCard;
+}

@@ -1,0 +1,16 @@
+@use '../../classes' as *;
+@use '../../mixins' as *;
+
+/*
+ *
+ *  SERVER SETTINGS SAFETY SETUP
+ *
+ */
+
+#{ $safetySetupChangelog } {
+    @include card-format;
+}
+
+#{ $safetySetupChecklist } {
+    @include card-format;
+}

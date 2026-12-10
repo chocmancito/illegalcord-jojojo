@@ -1,0 +1,12 @@
+@use '../../../classes' as *;
+
+/*
+ *
+ *  VENCORD PLUGIN - MemberCount
+ *
+ */
+
+#{ $vencordMembercountOnline },
+#{ $vencordMembercountTotal } {
+    text-shadow: none;
+}

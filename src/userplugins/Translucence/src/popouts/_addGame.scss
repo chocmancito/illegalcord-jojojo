@@ -1,0 +1,12 @@
+@use '../classes' as *;
+@use '../mixins' as *;
+
+/*
+ *
+ *  ADD GAME POPOUT
+ *
+ */
+
+#{ $addGamePopout } {
+    //@include add-translucence(before, true, true, true);
+}

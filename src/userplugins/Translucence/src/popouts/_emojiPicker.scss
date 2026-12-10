@@ -1,0 +1,120 @@
+@use '../classes' as *;
+@use '../mixins' as *;
+
+/*
+ *
+ *  EMOJI PICKER
+ *
+ */
+
+#{ $emojiWrapper },
+#{ $emojiPicker } {
+	background-color: transparent;
+}
+
+#{ $emojiContentWrapper } {
+	@include liquidGlass;
+}
+
+#{ $emojiWrapper } {
+	&:not(#{ $emojiWrapperHasTabWrapper }) {
+		@include liquidGlass;
+	}
+}
+
+/* EMOJI PICKER -> HEADER */
+
+#{ $emojiPickerNavButton } {
+	&:hover {
+		background-color: var(--background-modifier-hover);
+	}
+
+	&#{ $emojiPickerNavButtonActive } {
+		background-color: var(--background-modifier-selected);
+	}
+}
+
+#{ $emojiPickerHeader },
+#{ $emojiPickerHeaderSticker },
+#{ $emojiPickerHeaderGif } {
+	background-color: transparent;
+    box-shadow: var(--popout-header-shadow) !important;
+}
+
+#{ $emojiPickerDiversitySelectorPopout } {
+	@include liquidGlass;
+    overflow: hidden;
+}
+
+/* EMOJI PICKER -> HEADER -> SEARCH BAR */
+
+#{ $emojiPickerSearchBar } {
+    @include input-format;
+}
+
+/* EMOJI PICKER -> EMOJIS */
+
+#{ $emojiGifContainer } {
+    background-color: transparent;
+}
+
+#{ $emojiPickerCategoryHeaderWrapper } {
+	position: sticky;
+	background-color: transparent;
+	backdrop-filter: blur(var(--popout-blur));
+}
+
+#{ $emojiPickerInspector } {
+	background-color: transparent;
+}
+
+#{ $emojiCategoryWrapper } {
+    background-color: var(--sidebar-color);
+
+    #{ $emojiCategoryUnicodeShortcut } {
+		@include liquidGlass;
+        border-radius: 0;
+		border-end-start-radius: var(--popout-radius);
+    }
+}
+
+#{ $emojiPickerItem } {
+    border-radius: var(--card-radius);
+
+    &#{ $emojiPickerItemSelected } {
+        background-color: var(--background-modifier-hover);
+    }
+}
+
+/* EMOJI PICKER -> GIFS */
+
+#{ $gifPickerSearchBar } {
+	@include input-format;
+}
+
+#{ $gifPickerResult } {
+    border-radius: var(--card-radius);
+
+    &:after {
+        border-radius: inherit;
+    }
+
+    &:hover {
+        &:after {
+            box-shadow: inset 0 0 0 2px hsl(var(--accent-hsl)),inset 0 0 0 3px #2f3136 !important;
+        }
+    }
+
+    #{ $gifPickerGif } {
+        border-radius: inherit;
+    }
+
+    #{ $gifPickerCategoryFade },
+    #{ $gifPickerCategoryFadeBlurple } {
+        border-radius: inherit
+    }
+
+    #{ $gifPickerCategoryFadeBlurple } {
+        background-color: hsla(var(--accent-hsl),0.8) !important;
+    }
+}

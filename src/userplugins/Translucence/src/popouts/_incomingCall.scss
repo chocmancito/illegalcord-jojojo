@@ -1,0 +1,12 @@
+@use '../classes' as *;
+@use '../mixins' as *;
+
+/*
+ *
+ *  INCOMING CALL
+ *
+ */
+
+#{ $incomingCallPopout } {
+    //@include add-translucence(null, true, true, true);
+}

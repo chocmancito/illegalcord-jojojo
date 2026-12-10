@@ -1,0 +1,81 @@
+@use '../../classes' as *;
+
+/*
+ *
+ *  BETTERDISCORD BUTTONS
+ *
+ */
+
+#{ $bdButton } {
+	--button-background: hsl(var(--accent-hsl),var(--accent-opacity));
+	--button-shadow: var(--liquid-glass-shadow);
+	--button-text-color: var(--accent-text-color);
+
+	background-color: var(--button-background) !important;
+	border-radius: var(--button-radius);
+	box-shadow: var(--button-shadow) !important;
+	color: var(--button-text-color) !important;
+
+    #{ $bdButtonContent } {
+		background-image: none !important;
+	}
+
+	#{ $bdButtonContent } {
+		svg:not([fill]) {
+			.fill {
+                filter: none;
+			}
+		}
+
+		svg[fill] {
+            filter: none;
+		}
+	}
+}
+
+#{ $bdButtonTiny },
+#{ $bdButtonMedium },
+#{ $bdButtonLarge } {
+    height: var(--button-height);
+    min-height: var(--button-height);
+    min-width: var(--button-height);
+    padding: var(--button-padding);
+}
+
+#{ $bdButtonFilled } {
+    &#{ $bdButtonColorRed },
+    &#{ $bdButtonDanger } {
+        --button-background: hsl(var(--alert-hsl));
+        --button-text-color: var(--alert-text-color);
+    }
+}
+
+#{ $bdButtonBlank } {
+    --button-background: transparent;
+    --button-text-color: var(--interactive-normal);
+}
+
+#{ $bdButtonIcon } {
+	--button-background: var(--liquid-glass-color-subtle);
+
+	opacity: 1;
+
+	svg {
+		color: var(--button-text-color) !important;
+	}
+}
+
+#{ $bdButtonLink } {
+	--button-padding: 12px;
+	--button-background: transparent;
+	--button-shadow: none !important;
+
+	&:after {
+		--button-action-color: hsl(var(--accent-hsl--material-you));
+	}
+
+	&#{ $bdButtonColorBrand },
+	&#{ $bdButtonColorPrimary } {
+		--button-text-color: hsl(var(--accent-hsl--material-you));
+	}
+}

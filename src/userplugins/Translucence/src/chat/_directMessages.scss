@@ -1,0 +1,100 @@
+@use '../classes' as *;
+
+/*
+ *
+ *  DIRECT MESSAGES
+ *
+ */
+
+#{ $callWrapper } {
+    &#{ $callMinimum },
+    &#{ $callWrapperVideo } {
+        background-color: transparent;
+        box-shadow: var(--popout-header-shadow);
+    }
+
+    #{ $callRoot },
+    #{ $callContainer } {
+        background-color: transparent;
+    }
+
+    #{ $callContainer } {
+        border: none;
+    }
+
+    #{ $headerBar } {
+        box-shadow: none;
+    }
+
+    #{ $callTile } {
+        border-radius: var(--card-radius);
+    }
+}
+
+#{ $callRoot } {
+    background-color: transparent;
+}
+
+#{ $callControlButton } {
+    svg {
+        filter: none;
+    }
+}
+
+#{ $callTileBorder } {
+    border-radius: var(--card-radius);
+
+    &[style*="box-shadow: 0 0 0 0px var(--status-speaking), inset 0 0 0 2px var(--status-speaking), inset 0 0 0 3px var(--background-base-lower);"] {
+        box-shadow: 0 0 0 0px hsl(var(--accent-hsl)), inset 0 0 0 2px hsl(var(--accent-hsl)), inset 0 0 0 3px var(--background-base-lower) !important;
+    }
+}
+
+/* DIRECT MESSAGES -> SIDEBAR PROFILE */
+
+#{ $dmProfileAside } {
+    background: transparent;
+}
+
+#{ $userProfileOuterThemed } {
+    &#{ $dmProfilePanel }#{ $dmProfilePanelRedesign } {
+        border-radius: var(--popout-radius);
+
+        #{ $userProfileInner } {
+            border-radius: inherit;
+        }
+    }
+}
+
+#{ $dmProfilePanel }[style] {
+    border-radius: 0;
+
+    &:not(#{ $userProfileOuterThemed }) {
+        background-color: var(--sidebar-color);
+    }
+
+    #{ $userProfileInner } {
+        border-radius: 0;
+
+        #{ $userProfileBanner } {
+            border-radius: 0;
+        }
+
+        * {
+        	text-shadow: none;
+        }
+
+        svg {
+        	filter: none;
+        }
+    }
+}
+
+#{ $dmProfilePanelConnections } {
+    #{ $button } {
+        --button-height: 36px !important;
+        --button-padding: 12px;
+        --button-background: transparent !important;
+        --button-text-color: var(--text-normal);
+        --button-action-color: transparent;
+    }
+}

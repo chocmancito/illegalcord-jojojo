@@ -1,0 +1,25 @@
+@use '../../classes' as *;
+
+/*
+ *
+ *  SERVER LISTS
+ *
+ */
+
+#{ $listPopoutSearchBar } {
+    height: auto;
+}
+
+#{ $settingsLongCard } {
+    &:before {
+        background-color: var(--card-color-hover);
+        border-radius: var(--card-radius);
+    }
+
+    &.active {
+        &:before {
+            background-color: var(--card-color-hover);
+            opacity: 1;
+        }
+    }
+}

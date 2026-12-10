@@ -1,0 +1,87 @@
+@use '../classes' as *;
+@use '../mixins' as *;
+
+/*
+ *
+ *  CHANNELS LIST
+ *
+ */
+
+#{ $channelsSidebar } {
+	background-color: var(--sidebar-color);
+    border-start-start-radius: var(--popout-radius);
+    border-end-start-radius: var(--popout-radius);
+
+    &:after {
+        display: none;
+    }
+
+    #{ $channelsContainer } {
+        padding-block-end: calc(var(--custom-app-panels-height, 0) + 10px);
+    	background-color: transparent;
+    }
+
+    #{ $scroller } {
+        margin-block-end: 0;
+    }
+
+    #{ $channelLink } {
+        border-radius: var(--list-item-radius);
+    }
+
+    #{ $voiceChannelsButton } {
+        &:hover {
+            background-color: var(--background-modifier-hover);
+        }
+    }
+}
+
+#{ $channelsHeaderContainer } {
+    background-color: transparent;
+}
+
+#{ $channelsHeader } {
+	height: 56px;
+	padding-block: 0;
+	background-color: transparent !important;
+    border-block-end: none;
+    box-shadow: var(--popout-header-shadow);
+
+    #{ $guildCommunityInfoPill } {
+        background-color: var(--card-color);
+        border-radius: var(--card-radius);
+    }
+}
+
+#{ $sidebarList } {
+    backdrop-filter: none;
+    border: none;
+}
+
+#{ $voiceUserContent } {
+    border-radius: var(--list-item-radius);
+}
+
+#{ $guildLiveEvent } {
+    @include card-format;
+}
+
+#{ $guildServerBoostProgressContainer } {
+    background-color: var(--card-color);
+}
+
+/* CHANNELS LIST -> ACTION BUTTONS */
+
+#{ $channelActionButton } {
+    background-color: var(--background-modifier-hover);
+    border-radius: var(--list-item-radius);
+    border: none;
+
+    &:hover {
+		background-color: var(--background-modifier-active);
+	}
+
+	&#{ $channelActionButtonSelected } {
+		background-color: var(--background-modifier-accent);
+	}
+}

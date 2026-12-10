@@ -1,0 +1,30 @@
+@use '../../classes' as *;
+@use '../../mixins' as *;
+
+/*
+ *
+ *  USER SETTINGS AUTHORIZED APPS
+ *
+ */
+
+#{ $authAppHeadingCard } {
+    @include liquidGlassCard;
+}
+
+#{ $authedAppV2 } {
+    @include liquidGlassCard;
+
+    #{ $authedAppHeaderV2 } {
+        @include card-format--header;
+    }
+}
+
+#{ $authedAppActionMenuButton } {
+    background-color: var(--card-color-hover);
+    border-radius: 16px;
+
+    &:hover,
+    &[aria-expanded="true"] {
+        background-color: var(--card-color-select);
+    }
+}

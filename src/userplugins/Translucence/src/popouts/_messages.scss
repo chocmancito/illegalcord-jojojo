@@ -1,0 +1,164 @@
+@use '../classes' as *;
+@use '../mixins' as *;
+
+/*
+ *
+ *  MESSAGES POPOUT
+ *
+ */
+
+ #{ $messagesPopoutWrap } {
+     max-height: 80vh !important;
+
+     @include liquidGlass($background: var(--popout-color));
+}
+
+#{ $messagesPopoutHeader } {
+    background-color: transparent;
+    border: none;
+	box-shadow: var(--popout-header-shadow);
+}
+
+#{ $messagesPopoutInner } {
+    padding-block: 16px 0;
+    padding-inline: 8px 0;
+}
+
+#{ $messagesPopoutFooter } {
+    background-color: transparent;
+}
+
+#{ $messagesPopoutHeaderFriendRequestButton } {
+    background-color: var(--button-background);
+    border-radius: var(--button-radius);
+	border: var(--button-outline);
+	color: var(--button-text-color);
+    border: var(--button-outline);
+    box-shadow: var(--liquid-glass-shadow)
+}
+
+#{ $messagesPopoutChannelBox } {
+	@include liquidGlassCard;
+
+	&:has(#{ $messageWrapper }) {
+		padding-block-end: var(--space-12);
+	}
+}
+
+/* MESSAGES POPOUT -> PINNED MESSAGES */
+
+#{ $pinnedMessageGroupWrapper } {
+	margin-block-end: 16px;
+    background-color: transparent;
+    border: none;
+
+	#{ $messageWrapper } {
+		margin-inline-start: 56px !important;
+		margin-inline-end: 0 !important;
+		background-color: var(--message-color);
+		border-radius: var(--message-radius);
+
+		#{ $messageContent },
+		#{ $embedContainer } {
+			overflow: hidden;
+		}
+	}
+
+    #{ $pinnedActionButtons } {
+        inset-inline-end: calc(16px + var(--message-padding-side));
+    }
+
+    #{ $pinnedJumpButton } {
+        background-color: var(--card-color);
+        border-radius: var(--button-radius);
+    }
+}
+
+/* MESSAGES POPOUT -> FOR YOU */
+
+#{ $messagesPopoutHeaderFriendRequestButton } {
+    background-color: var(--background-modifier-hover);
+
+    &:hover {
+        background-color: var(--background-modifier-active);
+    }
+}
+
+#{ $messagesPopoutContentContainer } {
+    background-color: transparent;
+    border: none;
+}
+
+#{ $messagesPopoutRow } {
+    &:hover {
+        background-color: var(--background-modifier-hover);
+    }
+}
+
+/* MESSAGES POPOUT -> MENTIONS */
+
+#{ $messagesPopoutChannelHeader } {
+    @include liquidGlassFallback;
+
+    margin-block: 4px;
+    margin-inline: 0;
+    padding-block: 12px;
+    padding-inline: 28px 16px;
+    overflow: hidden;
+
+	&:before {
+        box-shadow: none;
+	}
+}
+
+#{ $messagesPopoutChannelHeaderButton } {
+	background-color: var(--background-modifier-hover);
+
+	&:hover {
+		background-color: var(--background-modifier-selected) !important;
+	}
+}
+
+#{ $recentMentionsMessagesContainer } {
+    padding-block: 16px;
+    padding-inline: 0;
+    background-color: transparent;
+    border: none;
+
+	#{ $messageWrapper } {
+		margin-inline-start: 60px;
+		margin-inline-end: 0;
+        overflow: visible;
+	}
+}
+
+/* MESSAGES POPOUT -> UNREADS */
+
+#{ $recentMentionsPopout } {
+    @include liquidGlass;
+
+    #{ $messagesPopoutWrap } {
+        background-color: unset;
+        border-radius: unset;
+        box-shadow: unset;
+        backdrop-filter: unset;
+    }
+
+    #{ $messageWrapper } {
+        overflow: visible;
+    }
+}
+
+#{ $unreadTutorial } {
+    @include card-format;
+}
+
+#{ $unreadMessages } {
+    background-color: transparent;
+}
+
+/* MESSAGES POPOUT -> INBOX */
+
+#{ $inboxContainer } {
+	@include liquidGlass;
+}

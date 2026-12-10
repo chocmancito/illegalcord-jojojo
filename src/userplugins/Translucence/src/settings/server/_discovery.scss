@@ -1,0 +1,16 @@
+@use '../../classes' as *;
+@use '../../mixins' as *;
+
+/*
+ *
+ *  SERVER SETTINGS DISCOVERY
+ *
+ */
+
+#{ $checklist } {
+    @include card-format;
+}
+
+#{ $checklistHeader } {
+	@include card-format--header;
+}

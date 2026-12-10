@@ -1,0 +1,70 @@
+@use '../classes' as *;
+
+/*
+ *
+ *  MEMBERS LIST
+ *
+ */
+
+#{ $membersWrap } {
+    background-color: transparent;
+    border-inline-start: none;
+}
+
+#{ $membersContainer } {
+    background-color: transparent;
+}
+
+#{ $members } {
+    &,
+    & > div {
+        background-color: transparent;
+    }
+}
+
+#{ $member } {
+    background-color: transparent;
+}
+
+#{ $memberInner } {
+    height: 100%;
+}
+
+#{ $listItemLayout } {
+    border-radius: var(--list-item-radius);
+}
+
+#{ $botTag } {
+    border-radius: 5px !important;
+
+    &#{ $botTagRegular } {
+        background-color: hsla(var(--accent-hsl),var(--accent-opacity));
+        color: var(--accent-text-color);
+    }
+
+    #{ $botText } {
+        text-shadow: none;
+    }
+
+    svg {
+        filter: none !important;
+    }
+
+    path {
+        fill: var(--accent-text-color);
+    }
+}
+
+/* MEMBERS LIST -> ACTIVITIES */
+
+#{ $memberActivityContainer } {
+    background-color: var(--background-modifier-hover);
+
+    &:hover {
+        background-color: var(--background-modifier-active);
+    }
+
+    &#{ $memberActivityContainerSelected } {
+        background-color: var(--background-modifier-selected);
+    }
+}

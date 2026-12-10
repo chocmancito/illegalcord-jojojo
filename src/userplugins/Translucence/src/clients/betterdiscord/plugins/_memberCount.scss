@@ -1,0 +1,19 @@
+@use '../../../classes' as *;
+
+/*
+ *
+ *  BETTERDISCORD PLUGIN -> MemberCount
+ *
+ */
+
+#MemberCount {
+    background-color: transparent !important;
+}
+
+#{ $membersWrap } {
+    &.hasCounter {
+        #{ $members } {
+            margin-block-start: 41px !important;
+        }
+    }
+}

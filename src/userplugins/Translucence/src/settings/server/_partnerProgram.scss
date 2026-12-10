@@ -1,0 +1,24 @@
+@use '../../classes' as *;
+@use '../../mixins' as *;
+
+/*
+ *
+ *  SERVER SETTINGS PARTNER PROGRAM
+ *
+ */
+
+#{ $featureCard } {
+    @include card-format;
+
+    #{ $featureIcon } {
+        background-color: var(--card-color);
+    }
+}
+
+#{ $checklistContainer } {
+    @include card-format;
+}
+
+#{ $checklistContainerHeader } {
+	@include card-format--header;
+}

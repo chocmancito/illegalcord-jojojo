@@ -1,0 +1,13 @@
+@use '../../classes' as *;
+@use '../../mixins' as *;
+
+/*
+ *
+ *  SERVER SETTINGS BANNED USERS
+ *
+ */
+
+#{ $bannedUsersScrollerContainer } {
+    @include card-format;
+    box-shadow: none !important;
+}

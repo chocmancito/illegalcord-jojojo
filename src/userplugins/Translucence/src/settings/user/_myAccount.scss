@@ -1,0 +1,49 @@
+@use '../../classes' as *;
+@use '../../mixins' as *;
+
+/*
+ *
+ *  USER SETTINGS MY ACCOUNT
+ *
+ */
+
+#{ $settingsAccountProfileCard } {
+    @include liquidGlassCard;
+
+    #{ $avatarWrapper } {
+        background-color: transparent;
+    	border: none;
+    	box-shadow: var(--popout-shadow);
+
+    	svg {
+    		filter: none;
+    	}
+    }
+
+    #{ $settingsUserBackground } {
+        @include liquidGlassCard;
+
+        #{ $fieldList } {
+            background-color: transparent;
+        }
+    }
+}
+
+#{ $settingsCredentialList } {
+    margin-block-end: 16px;
+    padding: 8px;
+    @include liquidGlassCard;
+}
+
+#{ $settingsCredentialItem } {
+    border-radius: calc(var(--card-radius) / 1.65);
+    border-block-start: none;
+
+    &:not(:last-child) {
+        margin-block-end: 0;
+    }
+
+    &:hover {
+        background-color: var(--background-modifier-hover);
+    }
+}

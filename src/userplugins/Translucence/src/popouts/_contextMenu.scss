@@ -1,0 +1,77 @@
+@use '../classes' as *;
+@use '../mixins' as *;
+
+/*
+ *
+ *  CONTEXT MENU
+ *
+ */
+
+#{ $menuPopout } {
+    @include liquidGlass($pseudo: before);
+
+    #{ $menuPopoutItem } {
+        border-radius: calc(var(--popout-radius) - var(--space-8));
+
+        &#{ $menuPopoutItemHover } {
+            background-color: var(--background-modifier-selected);
+        }
+    }
+
+    #{ $menuPopoutQuickReactionsWrapper } {
+        margin-block-end: var(--space-8);
+        padding: 0;
+    }
+
+    #{ $contextMenuQuickReaction } {
+        background-color: var(--card-color);
+
+        &:hover {
+            background-color: var(--card-color-hover);
+        }
+    }
+
+    /* CONTEXT MENU -> NESTED WORKAROUND */
+    &#image-context {
+        background-color: var(--popout-color);
+        backdrop-filter: blur(var(--popout-blur));
+        box-shadow: var(--popout-shadow);
+
+        &:before {
+            display: none;
+        }
+    }
+}
+
+/*#{ $submenuContainer } {
+    &:before {
+        width: calc(100% - var(--space-16));
+        inset-inline: var(--space-8);
+    }
+}*/
+
+#{ $submenuPaddingContainer } {
+    padding: 0;
+}
+
+#{ $layerContainer } {
+    #{ $backdrop } {
+        + #{ $popoutLayerAlt } + #{ $popoutLayer } {
+            #{ $menuPopout } {
+                backdrop-filter: blur(var(--popout-blur));
+            }
+        }
+    }
+}
+
+#{ $popoutLayer } ~ #{ $popoutLayer } {
+    #{ $menuPopout } {
+        backdrop-filter: blur(var(--popout-blur));
+    }
+}
+
+/* CONTEXT MENU -> CHECKBOX */
+
+#{ $menuPopoutIcon } {
+    filter: none !important;
+}

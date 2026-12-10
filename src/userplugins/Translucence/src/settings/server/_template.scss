@@ -1,0 +1,12 @@
+@use '../../classes' as *;
+@use '../../mixins' as *;
+
+/*
+ *
+ *  SERVER SETTINGS SERVER TEMPLATE
+ *
+ */
+
+#{ $settingsCardDescriptionBox } {
+	@include card-format;
+}

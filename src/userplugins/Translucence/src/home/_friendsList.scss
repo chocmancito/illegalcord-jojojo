@@ -1,0 +1,42 @@
+@use '../classes' as *;
+
+/*
+ *
+ *  FRIENDS LIST
+ *
+ */
+
+#{ $friends } {
+    background-color: var(--main-content-color) !important;
+    border-start-end-radius: var(--app-radius);
+    border-end-end-radius: var(--app-radius);
+    border-block-start: none;
+}
+
+#{ $friendsTabBody } {
+    background-color: transparent;
+
+    &:before {
+        display: none;
+    }
+}
+
+#{ $friendsBlockedIgnoredSettingsNotice } {
+    background-color: var(--card-color);
+    border-radius: var(--card-radius);
+}
+
+#{ $friendsItem } {
+    &:hover {
+        background-color: var(--card-color-hover);
+        border-radius: var(--list-item-radius);
+    }
+
+    &#{ $friendsItemActive } {
+        background-color: var(--card-color-select);
+    }
+
+    #{ $friendActionButton } {
+        background-color: var(--background-modifier-active);
+    }
+}

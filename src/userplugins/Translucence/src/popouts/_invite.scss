@@ -1,0 +1,12 @@
+@use '../classes' as *;
+@use '../mixins' as *;
+
+/*
+ *
+ *  INVITE POPOUT
+ *
+ */
+
+#{ $inviteBannerUpsell } {
+    @include card-format;
+}

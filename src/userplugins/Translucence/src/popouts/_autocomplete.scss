@@ -1,0 +1,58 @@
+@use '../classes' as *;
+@use '../mixins' as *;
+
+/*
+ *
+ *  AUTOCOMPLETE
+ *
+ */
+
+#{ $autocomplete } {
+    @include liquidGlass;
+
+    #{ $autocompleteListWrapper } {
+        background-color: transparent;
+    }
+
+    #{ $autocompleteBase } {
+        border-radius: var(--popout-radius);
+
+        &#{ $autocompleteBaseSelected } {
+            background-color: var(--background-modifier-hover) !important;
+        }
+    }
+
+    #{ $autocompleteOption } {
+        background-color: var(--card-color) !important;
+    }
+}
+
+#{ $autocompletePopout } {
+    @include liquidGlass($pseudo: before);
+
+    #{ $autocompletePopoutShadow } {
+        box-shadow: none !important;
+    }
+
+    #{ $autocompletePopoutArrow } {
+        background-color: var(--popout-color) !important;
+        box-shadow: none !important;
+    }
+
+    #{ $autocompletePopoutHeader } {
+        background-color: transparent;
+        box-shadow: var(--card-header-shadow);
+    }
+
+    #{ $autocompletePopoutSectionTag } {
+        background-color: transparent !important;
+    }
+
+    #{ $autocompletePopoutRow } {
+        padding-inline-start: 4px;
+
+        #{ $autocompletePopoutRowInner } {
+            border-radius: var(--popout-radius);
+        }
+    }
+}
